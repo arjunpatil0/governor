@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="850" viewBox="0 0 1040 850" role="img">
+<title>Which pairs of work overlap on the GPU (two Windows processes)</title>
+<desc>Animated schematic, not to scale, in scenes. Process A always runs compute on the 3d engine. Scene 1, compute plus compute from a second process: blocks alternate in the 3d lane and never overlap; S 0.80, time-sliced; 0.0 ms overlap measured directly. Scene 2, compute plus host-to-device copy: the copy runs in the copy lane at the same time as compute; S 2.01, both kept solo throughput. Scene 3, compute plus device-to-device copy: both occupy the 3d lane and alternate; S 0.71, time-sliced. Scene 4a, compute plus device-to-host copy with HAGS on: overlap, S 1.99. Scene 4b, HAGS off: the copy runs at full speed but the compute process keeps only 19 percent of its GPU time (r_A 0.19, S 1.17). Scene 5, video decode and encode: partial overlap, compute keeps 78 percent (NVDEC) and 68 percent (NVENC) with HAGS on; cause not identified. Overlap for copies and video is inferred from throughput ratios; only compute plus compute was measured directly. One laptop, driver 616.92.</desc>
+<style>text{font-family:sans-serif}.an{animation-duration:18s;animation-timing-function:linear;animation-iteration-count:infinite}.gr{transform-box:fill-box;transform-origin:0 50%}@keyframes p1{0%,2.778%{opacity:.5}5.0%,19.444%{opacity:1}21.667%{opacity:.5}86.111%{opacity:.5}88.333%,96.667%{opacity:1}100%{opacity:.5}}.p1{animation-name:p1}@keyframes k0{0%,4.444%{opacity:0;transform:scaleX(0)}5.825%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k0{animation-name:k0}@keyframes k1{0%,7.778%{opacity:0;transform:scaleX(0)}9.158%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k1{animation-name:k1}@keyframes k2{0%,11.111%{opacity:0;transform:scaleX(0)}12.492%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k2{animation-name:k2}@keyframes k3{0%,14.444%{opacity:0;transform:scaleX(0)}15.825%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k3{animation-name:k3}@keyframes k4{0%,6.162%{opacity:0;transform:scaleX(0)}7.407%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k4{animation-name:k4}@keyframes k5{0%,9.495%{opacity:0;transform:scaleX(0)}10.741%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k5{animation-name:k5}@keyframes k6{0%,12.828%{opacity:0;transform:scaleX(0)}14.074%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k6{animation-name:k6}@keyframes k7{0%,16.162%{opacity:0;transform:scaleX(0)}17.407%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k7{animation-name:k7}@keyframes k8{0%,18.333%{opacity:0}20.556%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k8{animation-name:k8}@keyframes p2{0%,19.444%{opacity:.5}21.667%,36.111%{opacity:1}38.333%{opacity:.5}86.111%{opacity:.5}88.333%,96.667%{opacity:1}100%{opacity:.5}}.p2{animation-name:p2}@keyframes k9{0%,21.111%{opacity:0;transform:scaleX(0)}34.444%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k9{animation-name:k9}@keyframes k10{0%,35.0%{opacity:0}37.222%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k10{animation-name:k10}@keyframes p3{0%,36.111%{opacity:.5}38.333%,52.778%{opacity:1}55.0%{opacity:.5}86.111%{opacity:.5}88.333%,96.667%{opacity:1}100%{opacity:.5}}.p3{animation-name:p3}@keyframes k11{0%,37.778%{opacity:0;transform:scaleX(0)}38.788%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k11{animation-name:k11}@keyframes k12{0%,41.111%{opacity:0;transform:scaleX(0)}42.121%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k12{animation-name:k12}@keyframes k13{0%,44.444%{opacity:0;transform:scaleX(0)}45.455%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k13{animation-name:k13}@keyframes k14{0%,47.778%{opacity:0;transform:scaleX(0)}48.788%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k14{animation-name:k14}@keyframes k15{0%,39.259%{opacity:0;transform:scaleX(0)}40.64%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k15{animation-name:k15}@keyframes k16{0%,42.593%{opacity:0;transform:scaleX(0)}43.973%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k16{animation-name:k16}@keyframes k17{0%,45.926%{opacity:0;transform:scaleX(0)}47.306%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k17{animation-name:k17}@keyframes k18{0%,49.259%{opacity:0;transform:scaleX(0)}50.64%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k18{animation-name:k18}@keyframes k19{0%,51.667%{opacity:0}53.889%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k19{animation-name:k19}@keyframes p4{0%,52.778%{opacity:.5}55.0%,69.444%{opacity:1}71.667%{opacity:.5}86.111%{opacity:.5}88.333%,96.667%{opacity:1}100%{opacity:.5}}.p4{animation-name:p4}@keyframes k20{0%,54.444%{opacity:0;transform:scaleX(0)}67.778%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k20{animation-name:k20}@keyframes k21{0%,68.333%{opacity:0}70.556%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k21{animation-name:k21}@keyframes p5{0%,69.444%{opacity:.5}71.667%,86.111%{opacity:1}88.333%{opacity:.5}86.111%{opacity:.5}88.333%,96.667%{opacity:1}100%{opacity:.5}}.p5{animation-name:p5}@keyframes k22{0%,71.785%{opacity:0;transform:scaleX(0)}72.795%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k22{animation-name:k22}@keyframes k23{0%,76.162%{opacity:0;transform:scaleX(0)}76.835%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k23{animation-name:k23}@keyframes k24{0%,81.212%{opacity:0;transform:scaleX(0)}82.054%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k24{animation-name:k24}@keyframes k25{0%,71.111%{opacity:0;transform:scaleX(0)}84.178%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k25{animation-name:k25}@keyframes k26{0%,85.0%{opacity:0}87.222%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k26{animation-name:k26}@media (prefers-reduced-motion:reduce){.an{animation:none!important}.ph{display:none}}</style>
+<rect x="1" y="1" width="1038" height="848" fill="#fbfcfe" stroke="#6b7785" stroke-width="2"/>
+<text x="20" y="32" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1f24">Which pairs of work overlap on the GPU (two Windows processes)</text>
+<text x="20" y="54" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Process A always runs compute. Process B runs the work named in each box. Scenes play one after another; all are shown at the end.</text>
+<defs><pattern id="st" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#aeb8c4"/></pattern></defs>
+<g class="an p1">
+<rect x="20" y="70" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="28" y="92" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">1. Compute + compute (second process)</text>
+<text x="28" y="122" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">3d engine</text>
+<rect x="116" y="106" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<text x="28" y="152" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">copy engine</text>
+<rect x="116" y="136" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<rect x="116" y="108" width="41" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k0 gr"/>
+<rect x="215" y="108" width="41" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k1 gr"/>
+<rect x="314" y="108" width="41" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k2 gr"/>
+<rect x="413" y="108" width="41" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k3 gr"/>
+<rect x="167" y="108" width="37" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k4 gr"/>
+<rect x="266" y="108" width="37" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k5 gr"/>
+<rect x="365" y="108" width="37" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k6 gr"/>
+<rect x="464" y="108" width="37" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k7 gr"/>
+<text x="28" y="186" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k8">S 0.80 (r_A 0.42, r_B 0.37): time-sliced. They take turns.</text>
+<text x="28" y="204" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k8">Measured directly: 0.0 ms overlap (all four runs).</text>
+<text x="28" y="222" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k8">Gaps: lost time, so together they do less than one alone.</text>
+</g>
+<g class="an p2">
+<rect x="540" y="70" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="548" y="92" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">2. Compute + host-to-device (H2D) copy</text>
+<text x="548" y="122" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">3d engine</text>
+<rect x="636" y="106" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<text x="548" y="152" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">copy engine</text>
+<rect x="636" y="136" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<rect x="636" y="108" width="396" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k9 gr"/>
+<rect x="636" y="138" width="396" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k9 gr"/>
+<text x="548" y="186" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k10">S 2.01 (r_A 1.00, r_B 1.01): concurrent. They overlap.</text>
+<text x="548" y="204" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k10">Both kept solo throughput, so overlap is inferred.</text>
+<text x="548" y="222" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k10">H2D = copy from CPU memory to GPU memory.</text>
+</g>
+<g class="an p3">
+<rect x="20" y="244" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="28" y="266" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">3. Compute + device-to-device (D2D) copy</text>
+<text x="28" y="296" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">3d engine</text>
+<rect x="116" y="280" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<text x="28" y="326" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">copy engine</text>
+<rect x="116" y="310" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<rect x="116" y="282" width="30" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k11 gr"/>
+<rect x="215" y="282" width="30" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k12 gr"/>
+<rect x="314" y="282" width="30" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k13 gr"/>
+<rect x="413" y="282" width="30" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k14 gr"/>
+<rect x="160" y="282" width="41" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k15 gr"/>
+<rect x="259" y="282" width="41" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k16 gr"/>
+<rect x="358" y="282" width="41" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k17 gr"/>
+<rect x="457" y="282" width="41" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k18 gr"/>
+<text x="28" y="360" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k19">S 0.71 (r_A 0.30, r_B 0.41): time-sliced. They take turns.</text>
+<text x="28" y="378" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k19">A D2D copy acts like 3d-engine work, so it shares that lane.</text>
+<text x="28" y="396" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k19">D2D = copy inside GPU memory.</text>
+</g>
+<g class="an p4">
+<rect x="540" y="244" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="548" y="266" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">4a. Compute + device-to-host (D2H) copy, HAGS on</text>
+<text x="548" y="296" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">3d engine</text>
+<rect x="636" y="280" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<text x="548" y="326" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">copy engine</text>
+<rect x="636" y="310" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<rect x="636" y="282" width="396" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k20 gr"/>
+<rect x="636" y="312" width="396" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k20 gr"/>
+<text x="548" y="360" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k21">S 1.99 (r_A 1.00, r_B 0.99): concurrent. Overlap inferred.</text>
+<text x="548" y="378" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k21">D2H = copy from GPU memory to CPU memory.</text>
+<text x="548" y="396" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k21">HAGS = a Windows GPU scheduling setting.</text>
+</g>
+<g class="an p5">
+<rect x="20" y="418" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="28" y="440" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">4b. Same pair, HAGS off</text>
+<text x="28" y="470" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">3d engine</text>
+<rect x="116" y="454" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<text x="28" y="500" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">copy engine</text>
+<rect x="116" y="484" width="396" height="22" fill="#f1f4f8" stroke="#aab3bd" stroke-width="1"/>
+<rect x="116" y="454" width="396" height="22" fill="url(#st)" stroke="#aab3bd" stroke-width="1"/>
+<rect x="136" y="456" width="30" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k22 gr"/>
+<rect x="266" y="456" width="20" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k23 gr"/>
+<rect x="416" y="456" width="25" height="18" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k24 gr"/>
+<rect x="116" y="486" width="388.08" height="18" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k25 gr"/>
+<text x="28" y="534" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k26">r_A 0.19, r_B 0.98, S 1.17: copy at full speed, A starved.</text>
+<text x="28" y="552" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k26">A kept only 19% of its GPU time; cause not found.</text>
+<text x="28" y="570" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24" class="an k26">Striped = A not running. Copy lane placement is assumed.</text>
+</g>
+<g>
+<rect x="540" y="418" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="548" y="440" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">5. Video decode / encode (NVDEC / NVENC)</text>
+<text x="548" y="534" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24">Partial overlap, HAGS on. Cause not identified.</text>
+<text x="548" y="552" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">Compute keeps 78% (NVDEC) / 68% (NVENC); the video</text>
+<text x="548" y="570" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">process keeps 99% / 96%. Inferred from throughput.</text>
+</g>
+<rect x="20" y="592" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="28" y="614" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">How to read the numbers</text>
+<text x="28" y="636" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">r_B = B's throughput together / B alone.</text>
+<text x="28" y="654" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">r_A = A's GPU time received together / alone.</text>
+<text x="28" y="672" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">S = r_A + r_B. S near 2: two full GPUs of work;</text>
+<text x="28" y="690" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">S near 1 or less: they took turns.</text>
+<text x="28" y="708" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">Rule: concurrent if r_A and r_B are both &gt;= 0.90;</text>
+<text x="28" y="726" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">time-sliced if S &lt;= 1.20; otherwise partial.</text>
+<rect x="540" y="592" width="500" height="164" fill="#ffffff" stroke="#8a94a0" stroke-width="1.5"/>
+<text x="548" y="614" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">Legend</text>
+<rect x="550" y="628" width="22" height="14" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1"/>
+<text x="580" y="640" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">process A: compute (spin kernels)</text>
+<rect x="550" y="652" width="22" height="14" fill="#f0890f" stroke="#6b3400" stroke-width="1"/>
+<text x="580" y="664" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">process B: the work named in the box</text>
+<rect x="550" y="676" width="22" height="14" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<text x="580" y="688" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">idle or not running (cause unknown)</text>
+<text x="550" y="716" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Block widths in scenes 1, 3, 4b follow r_A and r_B (rounded).</text>
+<text x="550" y="734" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">All other shapes are schematic. Medians of 3 reps.</text>
+<line x1="20" y1="762" x2="1020" y2="762" stroke="#c3cbd4" stroke-width="1"/>
+<text x="20" y="782" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">Schematic, not to scale. Overlap for copies and video is inferred from throughput ratios; only compute + compute was measured</text>
+<text x="20" y="800" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">directly (0.0 ms overlap). One laptop (RTX 4070 Laptop GPU, Windows 11), driver 616.92. Table values are HAGS-on unless stated.</text>
+<text x="20" y="818" font-size="13" font-weight="bold" text-anchor="start" fill="#1b1f24">See docs/ENGINE_CONCURRENCY_NOTE.md</text>
+</svg>

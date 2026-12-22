@@ -6,6 +6,8 @@ Status: the first version (v1) missed its pre-set target (details under Results,
 
 Reports, no clone needed: [short version](docs/report/REPORT_V2.pdf); [full technical report](docs/report/REPORT.pdf).
 
+Separate measurement note: [which GPU engines run at the same moment for two Windows processes](docs/ENGINE_CONCURRENCY_NOTE.md) (one laptop, with limits stated).
+
 Terms:
 - Synthetic foreground: a test program that fakes the GPU load of a 60 fps app. It is not a real game.
 - Whole-token gating (the v1 behavior): the LLM starts a token only if a whole token fits before the next frame.
@@ -66,6 +68,16 @@ What the tables show, each with its source:
 1. Pausing makes a token 1.4% (Llama-3.1-8B) to 2.2% (Llama-3.2-3B) slower at 14 groups, with token-identical output. The longest uninterruptible piece is 1.95 ms for the 3B and 3.61 ms for the 8B (p99 3.74 ms). The 8B piece is above the 2.5 ms group limit of sprint 1 (the 3B meets it), and at about 2 ms of free time per frame it is longer than the whole gap, which is why the 8B collapses there. Source: [docs/V2_SPRINT1_PAUSE_COST.md](docs/V2_SPRINT1_PAUSE_COST.md), `data/v2/s1_pause/`, `data/v2/s2/summary.json`.
 2. With the gate on, the whole-token gate gave 19.95 tok/s in S1 (3B) and 0.0 in S5 (8B); the 14-group gate gave 47.9 and 24.2, with 0.00% late frames in all 12 cells (3 reps). Without a gate every frame was late in the handover cells (S0), at 33.5 tok/s for whole tokens and 33.9 for 14 groups. In the handover cells the whole-token gate's 0.06% is the foreground's own lateness, since that arm decoded no tokens, and the group gate's 0.22% is not comparable with the end-to-end cells. Source: [docs/V2_SPRINT2_HANDOVER.md](docs/V2_SPRINT2_HANDOVER.md), `data/v2/s2/`.
 3. As the free time per frame shrinks from 9.7 ms to 2.0 ms, the 14-group gate keeps a share of the throughput (48.2, 17.5 and 7.2 tok/s), while the whole-token gate gives 21.9 tok/s at 9.7 ms and 0.0 at 4.0 ms and below. At 4 ms free the excess over the foreground alone is +0.28 pp (reps +0.53 and +0.03), inside the +/-0.3 pp noise band of this design (REPORT_V2.md), so no added lateness was detected. At 2 ms free it is +1.71 pp (reps +2.28 and +1.14); rep 1 is above the sprint's 2 pp pass limit and the pass rests on the mean of two reps. The foreground alone misses 3.8% and 29.3% of its own frames at those levels. The 2 pp limit is the sprint 4 decision rule, fixed before measuring: the best 3B group arm may add at most 1 pp of late frames at 4 ms free and 2 pp at 2 ms free over the foreground alone, judged on the mean of the reps. Source: [docs/V2_SPRINT3_JITTER.md](docs/V2_SPRINT3_JITTER.md), [docs/V2_SPRINT4_LOW_SLACK.md](docs/V2_SPRINT4_LOW_SLACK.md), `data/v2/s3/`, `data/v2/s4/`.
+
+## How it works, in two pictures
+
+![Animated timeline with two rows. Top row, whole-token gating: a 60 fps app leaves a short free gap in each frame, a whole token does not fit, so decode never starts. Bottom row, 14-group pausable decode: small groups run one after another inside the gaps, stopping before each next frame, so one token finishes across several frames.](docs/img/pause_decode.svg)
+
+Why splitting a token into groups lets decode use short gaps. Schematic, not to scale; the measured numbers (0 against 17.5 tok/s at 4 ms free per frame, Llama-3.2-3B) are from one RTX 4070 Laptop GPU with a synthetic foreground and the clock locked at 1800 MHz.
+
+![Animated scenes showing which pairs of GPU work overlap for two Windows processes: compute with compute takes turns on the 3d engine; compute with a host-to-device copy overlaps with the copy engine; compute with a device-to-device copy takes turns; compute with a device-to-host copy overlaps with HAGS on but starves the compute process with HAGS off; video decode and encode overlap only partly.](docs/img/engine_overlap.svg)
+
+Which pairs of work overlap on the GPU for two Windows processes. Schematic, not to scale; one laptop, driver 616.92, and overlap for copies and video is inferred from throughput ratios (only compute with compute was measured directly). See [docs/ENGINE_CONCURRENCY_NOTE.md](docs/ENGINE_CONCURRENCY_NOTE.md).
 
 ### Preconditions
 
