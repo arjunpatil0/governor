@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="580" viewBox="0 0 1040 580" role="img">
+<title>Why splitting a token into groups lets decode use short gaps</title>
+<desc>Animated schematic, not to scale. A 60 fps app uses the GPU for most of each 16.67 ms frame and leaves a short free gap (4 ms in the headline run). Top row, whole-token gating: a whole token is one launch of about 10 ms for the 3B model, longer than the gap, so the gate never starts it; measured 0 tok/s at 4 ms free per frame, 3B. Bottom row, pausable decode: the token is split into 14 groups with a pause point between groups. In each gap the gate starts groups one after another while the next group still fits, and stops before the next frame. A group that has started runs to its end. One token finishes across three frames; measured 17.5 tok/s at 4 ms free per frame, 3B, with no detectable added late frames. Longest piece 1.95 ms for the 3B and 3.61 ms for the 8B. Conditions: one RTX 4070 Laptop GPU, synthetic foreground, clock locked at 1800 MHz.</desc>
+<style>text{font-family:sans-serif}.an{animation-duration:18s;animation-timing-function:linear;animation-iteration-count:infinite}.gr{transform-box:fill-box;transform-origin:0 50%}@keyframes k0{0%,5.556%{opacity:0;transform:scaleX(0)}22.405%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k0{animation-name:k0}@keyframes k1{0%,21.85%{opacity:0}23.516%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k1{animation-name:k1}@keyframes k2{0%,27.778%{opacity:0;transform:scaleX(0)}44.628%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k2{animation-name:k2}@keyframes k3{0%,44.072%{opacity:0}45.739%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k3{animation-name:k3}@keyframes k4{0%,50.0%{opacity:0;transform:scaleX(0)}66.85%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k4{animation-name:k4}@keyframes k5{0%,66.294%{opacity:0}67.961%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k5{animation-name:k5}@keyframes k6{0%,22.405%{opacity:0}24.072%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k6{animation-name:k6}@keyframes k7{0%,23.516%{opacity:0}25.739%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k7{animation-name:k7}@keyframes k8{0%,44.628%{opacity:0}46.294%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k8{animation-name:k8}@keyframes k9{0%,45.739%{opacity:0}47.961%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k9{animation-name:k9}@keyframes k10{0%,66.85%{opacity:0}68.516%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k10{animation-name:k10}@keyframes k11{0%,67.961%{opacity:0}70.183%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k11{animation-name:k11}@keyframes k12{0%,73.333%{opacity:0}75.556%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k12{animation-name:k12}@keyframes k13{0%,73.889%{opacity:0}76.111%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k13{animation-name:k13}@keyframes k14{0%,22.487%{opacity:0;transform:scaleX(0)}23.219%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k14{animation-name:k14}@keyframes k15{0%,23.341%{opacity:0;transform:scaleX(0)}24.074%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k15{animation-name:k15}@keyframes k16{0%,24.196%{opacity:0;transform:scaleX(0)}24.929%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k16{animation-name:k16}@keyframes k17{0%,25.051%{opacity:0;transform:scaleX(0)}25.783%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k17{animation-name:k17}@keyframes k18{0%,25.906%{opacity:0;transform:scaleX(0)}26.638%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k18{animation-name:k18}@keyframes k19{0%,26.76%{opacity:0;transform:scaleX(0)}27.493%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k19{animation-name:k19}@keyframes k20{0%,44.709%{opacity:0;transform:scaleX(0)}45.442%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k20{animation-name:k20}@keyframes k21{0%,45.564%{opacity:0;transform:scaleX(0)}46.296%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k21{animation-name:k21}@keyframes k22{0%,46.418%{opacity:0;transform:scaleX(0)}47.151%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k22{animation-name:k22}@keyframes k23{0%,47.273%{opacity:0;transform:scaleX(0)}48.006%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k23{animation-name:k23}@keyframes k24{0%,48.128%{opacity:0;transform:scaleX(0)}48.86%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k24{animation-name:k24}@keyframes k25{0%,48.982%{opacity:0;transform:scaleX(0)}49.715%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k25{animation-name:k25}@keyframes k26{0%,66.931%{opacity:0;transform:scaleX(0)}67.664%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k26{animation-name:k26}@keyframes k27{0%,67.786%{opacity:0;transform:scaleX(0)}69.577%{opacity:1;transform:scaleX(1)}94%{opacity:1;transform:scaleX(1)}96%,100%{opacity:0;transform:scaleX(1)}}.k27{animation-name:k27}@keyframes k28{0%,25.051%{opacity:0}27.273%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k28{animation-name:k28}@keyframes k29{0%,25.606%{opacity:0}27.829%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k29{animation-name:k29}@keyframes k30{0%,28.427%{opacity:0}30.649%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k30{animation-name:k30}@keyframes k31{0%,50.649%{opacity:0}52.871%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k31{animation-name:k31}@keyframes k32{0%,69.453%{opacity:0}71.675%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k32{animation-name:k32}@keyframes k33{0%,68.341%{opacity:0}70.564%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k33{animation-name:k33}@keyframes k34{0%,75.556%{opacity:0}77.778%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k34{animation-name:k34}@keyframes k35{0%,76.111%{opacity:0}78.333%{opacity:1}94%{opacity:1}96%,100%{opacity:0}}.k35{animation-name:k35}@keyframes pa{0%,5.0%{transform:translateX(0);opacity:0}5.556%{transform:translateX(0);opacity:.8}72.222%{transform:translateX(819px);opacity:.8}73.889%{transform:translateX(819px);opacity:0}100%{opacity:0}}.pa{animation-name:pa}@media (prefers-reduced-motion:reduce){.an{animation:none!important}.ph{display:none}}</style>
+<rect x="1" y="1" width="1038" height="578" fill="#fbfcfe" stroke="#6b7785" stroke-width="2"/>
+<defs><pattern id="st" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#aeb8c4"/></pattern></defs>
+<text x="20" y="32" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1f24">Why splitting a token into groups lets decode use short gaps</text>
+<text x="20" y="54" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Schematic, not to scale. Time runs left to right. Both rows show the same three frames of a 60 fps app.</text>
+<line x1="170" y1="90" x2="439" y2="90" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="170" y1="85" x2="170" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="439" y1="85" x2="439" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<text x="304.5" y="80" font-size="13" font-weight="normal" text-anchor="middle" fill="#4a5560">16.67 ms frame</text>
+<line x1="443" y1="90" x2="712" y2="90" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="443" y1="85" x2="443" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="712" y1="85" x2="712" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<text x="577.5" y="80" font-size="13" font-weight="normal" text-anchor="middle" fill="#4a5560">16.67 ms frame</text>
+<line x1="716" y1="90" x2="985" y2="90" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="716" y1="85" x2="716" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="985" y1="85" x2="985" y2="95" stroke="#4a5560" stroke-width="1.5"/>
+<text x="850.5" y="80" font-size="13" font-weight="normal" text-anchor="middle" fill="#4a5560">16.67 ms frame</text>
+<rect x="170" y="104" width="815" height="40" fill="#ffffff" stroke="#8a94a0" stroke-width="1"/>
+<rect x="377" y="104" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="650" y="104" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="923" y="104" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="170" y="104" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k0 gr"/>
+<text x="273.5" y="129" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k1">foreground GPU work</text>
+<rect x="443" y="104" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k2 gr"/>
+<text x="546.5" y="129" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k3">foreground GPU work</text>
+<rect x="716" y="104" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k4 gr"/>
+<text x="819.5" y="129" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k5">foreground GPU work</text>
+<rect x="170" y="292" width="815" height="40" fill="#ffffff" stroke="#8a94a0" stroke-width="1"/>
+<rect x="377" y="292" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="650" y="292" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="923" y="292" width="66" height="40" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<rect x="170" y="292" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k0 gr"/>
+<text x="273.5" y="317" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k1">foreground GPU work</text>
+<rect x="443" y="292" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k2 gr"/>
+<text x="546.5" y="317" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k3">foreground GPU work</text>
+<rect x="716" y="292" width="207" height="40" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1" class="an k4 gr"/>
+<text x="819.5" y="317" font-size="13" font-weight="normal" text-anchor="middle" fill="#ffffff" class="an k5">foreground GPU work</text>
+<text x="14" y="120" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">1. Whole-token</text>
+<text x="14" y="138" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">gating (v1)</text>
+<text x="14" y="308" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">2. Pausable</text>
+<text x="14" y="326" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24">decode, 14 groups</text>
+<line x1="377" y1="150" x2="443" y2="150" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="377" y1="146" x2="377" y2="154" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="443" y1="146" x2="443" y2="154" stroke="#4a5560" stroke-width="1.5"/>
+<text x="410" y="170" font-size="13" font-weight="normal" text-anchor="middle" fill="#4a5560">free gap per frame: 4 ms in the headline run</text>
+<rect x="379" y="106" width="62" height="36" fill="none" stroke="#1b1f24" stroke-width="1.5" stroke-dasharray="4 3" class="an k6"/>
+<text x="410" y="192" font-size="13" font-weight="normal" text-anchor="middle" fill="#1b1f24" class="an k7">does not fit, waits</text>
+<rect x="652" y="106" width="62" height="36" fill="none" stroke="#1b1f24" stroke-width="1.5" stroke-dasharray="4 3" class="an k8"/>
+<text x="683" y="192" font-size="13" font-weight="normal" text-anchor="middle" fill="#1b1f24" class="an k9">does not fit, waits</text>
+<rect x="925" y="106" width="62" height="36" fill="none" stroke="#1b1f24" stroke-width="1.5" stroke-dasharray="4 3" class="an k10"/>
+<text x="989" y="192" font-size="13" font-weight="normal" text-anchor="end" fill="#1b1f24" class="an k11">does not fit, waits</text>
+<text x="170" y="216" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">A whole token is one launch (3B: 10.1 ms at a 1500 MHz clock lock), longer than the gap, so the gate never starts one.</text>
+<rect x="170" y="226" width="400" height="28" fill="#eef2f6" stroke="#1b1f24" stroke-width="1.5" class="an k12"/>
+<text x="180" y="245" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k13">Measured: 0 tok/s at 4 ms free per frame, 3B</text>
+<text x="170" y="282" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Pause point = boundary between two groups. The gate checks the frame hint there.</text>
+<rect x="378" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k14 gr"/>
+<rect x="388.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k15 gr"/>
+<rect x="399" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k16 gr"/>
+<rect x="409.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k17 gr"/>
+<rect x="420" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k18 gr"/>
+<rect x="430.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k19 gr"/>
+<rect x="651" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k20 gr"/>
+<rect x="661.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k21 gr"/>
+<rect x="672" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k22 gr"/>
+<rect x="682.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k23 gr"/>
+<rect x="693" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k24 gr"/>
+<rect x="703.5" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k25 gr"/>
+<rect x="924" y="296" width="9" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k26 gr"/>
+<rect x="934.5" y="296" width="22" height="32" fill="#f0890f" stroke="#6b3400" stroke-width="1" class="an k27 gr"/>
+<line x1="408.75" y1="332" x2="408.75" y2="344" stroke="#1b1f24" stroke-width="1.5" class="an k28"/>
+<text x="402.75" y="354" font-size="13" font-weight="normal" text-anchor="end" fill="#1b1f24" class="an k29">pause point</text>
+<text x="460" y="368" font-size="13" font-weight="normal" text-anchor="middle" fill="#1b1f24" class="an k30">stops: next group does not fit</text>
+<text x="733" y="368" font-size="13" font-weight="normal" text-anchor="middle" fill="#1b1f24" class="an k31">stops: next group does not fit</text>
+<text x="989" y="368" font-size="13" font-weight="bold" text-anchor="end" fill="#1b1f24" class="an k32">token finished</text>
+<text x="985" y="286" font-size="13" font-weight="normal" text-anchor="end" fill="#1b1f24" class="an k33">last group (longest)</text>
+<text x="170" y="392" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Decode stops before the next frame starts. A group that has started runs to its end: pauses happen only between groups.</text>
+<text x="170" y="412" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Longest piece: 1.95 ms (3B), 3.61 ms (8B), measured with no foreground at a 1500 MHz lock (docs/V2_SPRINT1_PAUSE_COST.md).</text>
+<rect x="170" y="424" width="720" height="28" fill="#eef2f6" stroke="#1b1f24" stroke-width="1.5" class="an k34"/>
+<text x="180" y="443" font-size="14" font-weight="bold" text-anchor="start" fill="#1b1f24" class="an k35">Measured: 17.5 tok/s at 4 ms free per frame, 3B, with no detectable added late frames</text>
+<rect x="20" y="472" width="22" height="14" fill="#1f5fa8" stroke="#0d2f57" stroke-width="1"/>
+<text x="48" y="484" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">foreground app work (synthetic)</text>
+<rect x="290" y="472" width="22" height="14" fill="#f0890f" stroke="#6b3400" stroke-width="1"/>
+<text x="318" y="484" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">LLM decode work</text>
+<rect x="470" y="472" width="22" height="14" fill="url(#st)" stroke="#8a94a0" stroke-width="1"/>
+<text x="498" y="484" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">free gap in the frame</text>
+<rect x="680" y="472" width="22" height="14" fill="none" stroke="#1b1f24" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="708" y="484" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">would not fit: not started</text>
+<line x1="20" y1="500" x2="1020" y2="500" stroke="#c3cbd4" stroke-width="1"/>
+<text x="20" y="522" font-size="13" font-weight="normal" text-anchor="start" fill="#1b1f24">Conditions of the measured numbers: one RTX 4070 Laptop GPU, synthetic foreground, clock locked at 1800 MHz.</text>
+<text x="20" y="542" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">Numbers are as in README.md (free-time table, 4.0 ms row). The gate starts a group only if the app is idle and the group is expected to end</text>
+<text x="20" y="560" font-size="13" font-weight="normal" text-anchor="start" fill="#4a5560">before the next frame is due (docs/FRAME_HINT_SPEC.md section 7, docs/PAUSABLE_DECODE.md). Drawn widths and counts per gap are schematic.</text>
+<g transform="translate(170,0)"><line x1="0" y1="96" x2="0" y2="344" stroke="#222" stroke-width="2" stroke-dasharray="3 3" class="an ph pa"/></g>
+</svg>
