@@ -1,6 +1,6 @@
 # Pausable LLM decode: sharing a laptop GPU with a 60 fps app
 
-Arjun Patil, 8 November 2026. Technical report on the repository `governor`, release v2.0.0. It follows the v1 report (`docs/report/REPORT.pdf`).
+Arjun Patil, 8 November 2026. Technical report on the repository `governor`, release v2.0.0. It follows the v1 report (`docs/report/REPORT.pdf`). Drafted with AI help (Claude Code) and reviewed by the author; see "How this was built" in the README.
 
 llama.cpp decodes a token as one CUDA graph, so a language model sharing a GPU with a 60 fps app can start a token only if a whole token fits between frames. I split the token into layer groups with a pause point between them and gate each group on the app's frame hint; layer-level preemption of LLM work is established (section 8), and what I add is a measurement in one setting. Pausing makes a token 1.4% to 2.2% slower. When the app leaves about 10 ms free per frame, the pausable gate more than doubles the 3B model's throughput and gives the 8B model a throughput where the whole-token gate gives none, with no late frames added. When it leaves about 4 ms, the whole-token gate stops and the pausable gate still decodes. The foreground in every measurement is a synthetic kernel loop, and the gates are static rules with a fixed margin. This is not a registered comparison with the v1 governor, and many of my forecasts were wrong; section 5 lists them.
 

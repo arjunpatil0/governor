@@ -1,10 +1,18 @@
-# Why you can't hyperthread a GeForce GPU, and what you can do instead
+# Governor: run a local LLM in the idle gaps of a 60 fps GPU app (one RTX 4070 Laptop, Windows)
 
 A toolkit that lets a local llama.cpp LLM decode in the idle gaps between frames of a 60 fps CUDA app (for example a game or renderer) on one NVIDIA laptop GPU. Tested only on Windows with one RTX 4070 Laptop GPU. Research code.
+
+Main result (v2):
+
+On one RTX 4070 Laptop GPU, with a synthetic CUDA foreground at 60 fps and the clock locked at 1800 MHz, gating llama.cpp between layer groups lets decode use gaps shorter than a token. At 4 ms of free GPU time per frame the 3B produced 17.5 tok/s against 0 for whole-token gating, with no detectable added lateness;  
+at 2 ms it produced 7.2 tok/s at +1.7 pp late frames.  
+Splitting a token into 14 groups costs 1.4% (8B) to 2.2% (3B) per token, measured without a foreground.
 
 Status: the first version (v1) missed its pre-set target (details under Results, at the end of this file). The v2 numbers below use a synthetic foreground and a GPU clock locked at 1800 MHz, not a real application. Results with a real application or an unlocked clock are not reported in this README.
 
 Reports, no clone needed: [short version](docs/report/REPORT_V2.pdf); [full technical report](docs/report/REPORT.pdf).
+
+One-page summary with limits: [LAB_RESULT.md](docs/LAB_RESULT.md).
 
 Separate measurement note: [which GPU engines run at the same moment for two Windows processes](docs/ENGINE_CONCURRENCY_NOTE.md) (one laptop, with limits stated).
 
@@ -13,12 +21,6 @@ Terms:
 - Whole-token gating (the v1 behavior): the LLM starts a token only if a whole token fits before the next frame.
 - 14 groups: one token split into 14 layer groups, with a pause point between groups.
 - pp: percentage points. +1.7 pp means 1.7 more of every 100 frames arrive late.
-
-Main result (v2):
-
-On one RTX 4070 Laptop GPU, with a synthetic CUDA foreground at 60 fps and the clock locked at 1800 MHz, gating llama.cpp between layer groups lets decode use gaps shorter than a token. At 4 ms of free GPU time per frame the 3B produced 17.5 tok/s against 0 for whole-token gating, with no detectable added lateness;  
-at 2 ms it produced 7.2 tok/s at +1.7 pp late frames.  
-Splitting a token into 14 groups costs 1.4% (8B) to 2.2% (3B) per token, measured without a foreground.
 
 ## v2: pausable decode
 
