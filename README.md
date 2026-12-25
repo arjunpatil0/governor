@@ -12,6 +12,8 @@ Status: the first version (v1) missed its pre-set target (details under Results,
 
 Reports, no clone needed: [short version](docs/report/REPORT_V2.pdf); [full technical report](docs/report/REPORT.pdf).
 
+One-page summary with limits: [LAB_RESULT.md](docs/LAB_RESULT.md).
+
 Separate measurement note: [which GPU engines run at the same moment for two Windows processes](docs/ENGINE_CONCURRENCY_NOTE.md) (one laptop, with limits stated).
 
 Terms:
